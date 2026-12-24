@@ -9,12 +9,14 @@ This project analyzes air quality data from 12 monitoring stations across Beijin
 ## 🎯 Key Features
 
 - **Multi-station Analysis**: Data from 12 Beijing air quality monitoring stations
-- **Advanced Preprocessing**: Time-aware interpolation and wind direction encoding
+- **Advanced Preprocessing**: Causal forward filling and wind direction encoding
 - **Hybrid CNN-LSTM Model**: Combines Convolutional and LSTM layers for optimal performance
 - **Comprehensive Evaluation**: MAE, RMSE, and R² metrics with visualization
 - **Feature Engineering**: Spatial correlation analysis and meteorological feature integration
 
-## 📈 Model Performance
+## 📈 Historical Model Performance
+
+**Revalidation required:** These archived metrics and models predate the causal preprocessing, training-only scaling and RMSE corrections. They are not validated results of the revised notebook. The new notebook writes models and normalized-scale metrics to `outputs/revalidated_models/`; retrain before reporting corrected metrics. Forward-filled target observations should be distinguished from measured targets in future evaluation.
 
 | Model Configuration | MAE | RMSE | R² |
 |-------------------|-----|------|-----|
@@ -48,7 +50,7 @@ Air-Pollution-Prediction/
 ### Prerequisites
 
 ```bash
-pip install pandas numpy matplotlib scikit-learn tensorflow
+pip install -r requirements.txt
 ```
 
 ### Running the Analysis
@@ -68,9 +70,9 @@ pip install pandas numpy matplotlib scikit-learn tensorflow
 ## 🔬 Technical Details
 
 ### Data Preprocessing
-- **Missing Value Handling**: Time-aware linear interpolation per station
+- **Missing Value Handling**: Causal forward filling per station; leading missing rows are dropped
 - **Wind Direction Encoding**: 16-point compass converted to azimuth degrees
-- **Normalization**: Min-Max scaling to [0,1] range
+- **Normalization**: Min-Max scaling fitted only on the training period; held-out values may fall outside [0,1]
 - **Feature Engineering**: Spatial correlation analysis across stations
 
 ### Model Architecture
@@ -81,7 +83,7 @@ LSTM(50) → Dropout(0.1) → Dense(1)
 ```
 
 ### Training Configuration
-- **Optimizer**: Adam (lr=1e-3, decay=1e-4)
+- **Optimizer**: Adam (lr=1e-3)
 - **Loss Function**: Mean Squared Error
 - **Callbacks**: EarlyStopping, ModelCheckpoint
 - **Train/Test Split**: 80%/20% chronological split
