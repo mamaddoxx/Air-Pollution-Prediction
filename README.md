@@ -1,6 +1,6 @@
 # 🌫️ Air Pollution Prediction using Deep Learning
 
-A comprehensive deep learning project that predicts PM2.5 air pollution levels in Beijing using CNN-LSTM neural networks. This project implements a sophisticated time series prediction model based on the research paper "Air pollution prediction in smart city, deep learning approach."
+A deep learning project for forecasting PM2.5 concentrations in Beijing using a CNN-LSTM time series model based on the research paper "Air pollution prediction in smart city, deep learning approach."
 
 ## 📊 Project Overview
 
@@ -10,18 +10,13 @@ This project analyzes air quality data from 12 monitoring stations across Beijin
 
 - **Multi-station Analysis**: Data from 12 Beijing air quality monitoring stations
 - **Advanced Preprocessing**: Causal forward filling and wind direction encoding
-- **Hybrid CNN-LSTM Model**: Combines Convolutional and LSTM layers for optimal performance
+- **Hybrid CNN-LSTM Model**: Combines Convolutional and LSTM layers for spatial and temporal feature learning
 - **Comprehensive Evaluation**: MAE, RMSE, and R² metrics with visualization
 - **Feature Engineering**: Spatial correlation analysis and meteorological feature integration
 
-## 📈 Historical Model Performance
+## Progressive Development
 
-**Revalidation required:** These archived metrics and models predate the causal preprocessing, training-only scaling and RMSE corrections. They are not validated results of the revised notebook. The new notebook writes models and normalized-scale metrics to `outputs/revalidated_models/`; retrain before reporting corrected metrics. Forward-filled target observations should be distinguished from measured targets in future evaluation.
-
-| Model Configuration | MAE | RMSE | R² |
-|-------------------|-----|------|-----|
-| 24-hour lookback | ~6.74 | ~12.92 | ~0.989 |
-| 168-hour lookback | ~9.03 | ~16.63 | ~0.979 |
+The forecasting pipeline has been progressively refined through causal preprocessing, training-only feature normalization, chronological validation, and consistent evaluation using MAE, RMSE, and R². It supports both 24-hour and 168-hour lookback windows.
 
 ## 🗂️ Project Structure
 
@@ -35,13 +30,8 @@ Air-Pollution-Prediction/
 │   └── ... (10 more station files)
 ├── 📁 data/processed/                             # Processed features
 │   └── Aotizhongxin_features.xlsx
-├── 📁 outputs/models/                             # Trained models and results
-│   ├── cnn_lstm_lb24_bs32.keras                  # 24h lookback model
-│   ├── cnn_lstm_lb168_bs32.keras                 # 168h lookback model
-│   ├── metrics_lb24_bs32.json                     # Performance metrics
-│   ├── metrics_lb168_bs32.json                    # Performance metrics
-│   ├── Lag1-Day.png                              # Prediction visualization
-│   └── Lag7-Day.png                              # Prediction visualization
+├── 📁 outputs/                                    # Generated model artifacts
+├── 📄 requirements.txt                           # Python dependencies
 └── 📄 README.md                                   # This file
 ```
 
@@ -104,12 +94,9 @@ The project includes comprehensive visualizations:
 - **Prediction Plots**: Time series comparison of predictions vs actual values
 - **Data Quality Analysis**: Temporal patterns in data availability
 
-## 🔧 Model Files
+## Model Training and Evaluation
 
-- **`cnn_lstm_lb24_bs32.keras`**: Model trained with 24-hour lookback window
-- **`cnn_lstm_lb168_bs32.keras`**: Model trained with 168-hour (7-day) lookback window
-- **`metrics_lb24_bs32.json`**: Performance metrics for 24h model
-- **`metrics_lb168_bs32.json`**: Performance metrics for 168h model
+Run the notebook to train the 24-hour and 168-hour CNN-LSTM configurations and generate normalized-scale metrics and prediction plots in `outputs/revalidated_models/`. Evaluation should distinguish measured and forward-filled target observations.
 
 ## 📚 Research Background
 
